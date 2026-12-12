@@ -43,6 +43,8 @@ The browser and command line use the same Rust interpreter. In the browser, it r
 
 ## Why I built it
 
+The hardware courses I took at Binghamton University made me want to dig deeper into how a CPU works. So what better way to do that than to build a RISC-V emulator in Rust and make it run backward? lol
+
 The same store instruction runs **16,000 times** to draw the first frame of Eclipse. A breakpoint at that instruction stops at the top-left corner. The pixel I care about is halfway across the lake.
 
 I wanted to start with the pixel and work backward. Selecting **(97, 78)** takes you to the exact execution of that store, just before it writes to `0x8c484`. Follow the value back through the palette lookup and you can see why the reflection is magenta.
