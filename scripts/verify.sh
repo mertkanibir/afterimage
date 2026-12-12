@@ -7,6 +7,7 @@ cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --workspace --locked
 cargo build --locked --release -p afterimage
+cargo run -q --locked --release -p engine --example pixel_audit
 ./scripts/build-prism.sh target/prism.elf
 cmp target/prism.elf guests/prism.elf
 cargo run -q --locked -p engine --example board > target/board.ts

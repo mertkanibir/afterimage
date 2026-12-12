@@ -1,6 +1,6 @@
 # Source, assets and notices
 
-Afterimage is a standalone local project. No project license has been chosen. A public release needs an explicit licensing decision from the owner. The notices below apply to their respective components.
+Afterimage has no project license. The third-party components below retain their respective licenses. The bundled notices accompany the static build.
 
 ## Guest art and audio
 

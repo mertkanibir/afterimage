@@ -31,7 +31,11 @@ function audit(dir) {
       'Potential secret in ' + path,
     )
     if (path.endsWith('.md')) {
-      for (const [, url] of content.matchAll(/\]\(([^\s)]+)\)/g)) {
+      const links = [
+        ...content.matchAll(/\]\(([^\s)]+)\)/g),
+        ...content.matchAll(/<(?:a|img)\b[^>]*?\b(?:href|src)=["']([^"']+)["']/gi),
+      ]
+      for (const [, url] of links) {
         if (/^(?:https?:|#)/.test(url)) continue
         const file = decodeURIComponent(url.split('#')[0])
         const linked = resolve(dirname(path), file)

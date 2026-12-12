@@ -34,7 +34,7 @@ For an isolated check, first stage only the files intended for release. The comm
 ALL_BROWSERS=1 ./scripts/clean-check.sh
 ```
 
-The [workflow](../.github/workflows/ci.yml) performs a local-build-equivalent check on Ubuntu when configured on a future remote. It has read-only repository permissions and contains no publishing job.
+The [GitHub Actions workflow](../.github/workflows/ci.yml) runs the same verification on Ubuntu for pushes and pull requests. It has read-only repository permissions and contains no publishing job.
 
 ## Evidence and regeneration
 
@@ -44,6 +44,7 @@ The [workflow](../.github/workflows/ci.yml) performs a local-build-equivalent ch
 | Rebuild the indexed guest assets and palette words | `node scripts/art.mjs` |
 | Refresh the TypeScript board constants | `cargo run -q -p engine --example board > web/src/board.ts` |
 | Compare native and Wasm execution after building both | `node scripts/parity.mjs` |
+| Inspect every pixel in the original and repaired Eclipse and Orbit frames | `cargo run --locked --release -p engine --example pixel_audit` |
 | Independently compare LLVM encoding and QEMU state | `python3 scripts/check-reference.py --out target/reference.json` |
 | Gather native samples and chart the tradeoff | [Benchmark protocol](benchmarks/README.md) |
 | Time the packaged worker | `npm run bench:browser` |
