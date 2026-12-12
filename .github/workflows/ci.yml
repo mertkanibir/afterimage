@@ -1,0 +1,31 @@
+name: Verify Afterimage
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install pinned toolchains and dependencies
+        run: |
+          rustup show active-toolchain
+          npm ci
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Run native and production browser suites
+        env:
+          ALL_BROWSERS: 1
+        run: ./scripts/verify.sh
+      - name: Verify reproducible guest assets and dependency notices
+        run: git diff --exit-code -- guests/ web/public/THIRD-PARTY.txt

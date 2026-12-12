@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 660" width="1264" height="660" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Afterimage architecture and a real Eclipse fork</title>
+  <desc id="diagram-desc">The RV32IM CPU commits effects to reversible history with per-byte producers. A Rust session serves both a native CLI and a WebAssembly worker. In Eclipse the branches share 76,048 events. Editing x9 changes a pixel's palette entry from 55 to 51. Frame 1 arrives at event 99,068 on the original branch and 99,069 on the fork.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#eeede6}
+      .title{font-size:30px;font-weight:650;letter-spacing:-1px}
+      .head{font-size:25px;font-weight:600;letter-spacing:-.6px}
+      .body{font-size:18px;fill:#bcc3c5}
+      .mono,.label,.number{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+      .mono{font-size:17px}
+      .number{font-size:18px;fill:#d5d9d8}
+      .label{font-size:15px;letter-spacing:1.3px;fill:#a9b0b4}
+      .cyan{fill:#78e6e2}.amber{fill:#ffc477}
+      .card{fill:#191c1f;stroke:#393e43;stroke-width:1.5}
+      .wire{stroke:#818b92;stroke-width:2;fill:none}
+      .glyph{stroke:#78e6e2;stroke-width:2.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" stroke="#929da3" stroke-width="1.5" fill="none"/>
+    </marker>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1" fill="#32373b"/>
+    </pattern>
+  </defs>
+  <rect width="1264" height="660" rx="18" fill="#101214"/>
+  <rect x=".75" y=".75" width="1262.5" height="658.5" rx="18" stroke="#303438" stroke-width="1.5" fill="none"/>
+  <g transform="translate(40 29)" fill="none" stroke-width="3.6" stroke-linejoin="round">
+    <rect x="11" y="11" width="22" height="22" rx="3" stroke="#ffc477"/>
+    <rect x="3" y="3" width="22" height="22" rx="3" stroke="#78e6e2" fill="#101214"/>
+    <path d="M11 25V14a3 3 0 0 1 3-3h11" stroke="#eeede6"/>
+  </g>
+  <text class="title" x="90" y="57">Afterimage</text>
+  <text class="label" text-anchor="end" x="1224" y="53">ONE RUST ENGINE  /  TWO FRONT ENDS</text>
+  <path d="M40 88H1224" stroke="#303438"/>
+  <g>
+    <rect class="card" x="40" y="121" width="246" height="212" rx="12"/>
+    <g class="glyph" transform="translate(64 146)">
+      <rect x="4" y="4" width="26" height="26" rx="3"/>
+      <path d="M11 0v4m12-4v4M11 30v4m12-4v4M0 11h4m-4 12h4m26-12h4m-4 12h4"/>
+      <rect x="12" y="12" width="10" height="10" rx="1"/>
+    </g>
+    <text class="label" x="262" y="168" text-anchor="end">EXECUTE</text>
+    <text class="head" x="64" y="221">RV32IM CPU</text>
+    <text class="body" x="64" y="259">Assembly or ELF32</text>
+    <text class="body" x="64" y="289">32 registers · 1 MiB</text>
+  </g>
+  <path class="wire" d="M286 227H338" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="card" x="348" y="121" width="246" height="212" rx="12"/>
+    <g class="glyph" transform="translate(372 146)">
+      <path d="M3 9h27M3 9h5c9 0 9 17 18 17h4" stroke="#ffc477"/>
+      <path d="M3 9h27"/>
+      <circle cx="3" cy="9" r="3" fill="#191c1f"/><circle cx="30" cy="9" r="3" fill="#191c1f"/>
+      <circle cx="30" cy="26" r="3" stroke="#ffc477" fill="#191c1f"/>
+    </g>
+    <text class="label" x="570" y="168" text-anchor="end">RECORD</text>
+    <text class="head" x="372" y="221">History</text>
+    <text class="body" x="372" y="259">Effects + checkpoints</text>
+    <text class="body" x="372" y="289">Register + byte writers</text>
+  </g>
+  <path class="wire" d="M594 227H646" marker-end="url(#arrow)"/>
+  <g>
+    <rect class="card" x="656" y="121" width="246" height="212" rx="12"/>
+    <g class="glyph" transform="translate(680 146)">
+      <circle cx="17" cy="17" r="12"/><circle cx="17" cy="17" r="3"/>
+      <path d="M17 0v8m0 18v8M0 17h8m18 0h8"/>
+    </g>
+    <text class="label" x="878" y="168" text-anchor="end">QUERY</text>
+    <text class="head" x="680" y="221">Session</text>
+    <text class="body" x="680" y="259">Seek · trace · fork</text>
+    <text class="body" x="680" y="289">Compare + replay</text>
+  </g>
+  <path class="wire" d="M902 227H932V169H958" marker-end="url(#arrow)"/>
+  <path class="wire" d="M932 227V285H958" marker-end="url(#arrow)"/>
+  <circle cx="932" cy="227" r="4" fill="#929da3"/>
+  <rect class="card" x="968" y="121" width="256" height="96" rx="12"/>
+  <rect class="card" x="968" y="237" width="256" height="96" rx="12"/>
+  <text class="head" x="992" y="160">Native CLI</text>
+  <text class="body" x="992" y="191">JSON · RGBA · PCM</text>
+  <text class="head" x="992" y="276">Wasm worker</text>
+  <text class="body" x="992" y="307">React workbench</text>
+  <path d="M40 368H1224" stroke="#303438"/>
+  <text class="head" x="40" y="416">Eclipse</text>
+  <text class="mono" x="151" y="415" fill="#bcc3c5">pixel (97, 78) · 0x8c484</text>
+  <text class="label" text-anchor="end" x="1224" y="414">EVENTS  /  SCHEMATIC SPACING</text>
+  <rect x="40" y="445" width="1184" height="178" rx="10" fill="url(#grid)"/>
+  <path d="M53 480H322" stroke="#eeede6" stroke-width="3"/>
+  <path d="M322 480H1198" stroke="#78e6e2" stroke-width="3"/>
+  <path d="M322 480C372 480 369 574 423 574H1198" stroke="#ffc477" fill="none" stroke-width="3"/>
+  <g stroke-width="3" fill="#101214">
+    <circle cx="53" cy="480" r="5" stroke="#eeede6"/>
+    <circle cx="322" cy="480" r="7" stroke="#eeede6"/>
+    <circle cx="440" cy="480" r="6" stroke="#78e6e2"/>
+    <circle cx="440" cy="574" r="6" stroke="#ffc477"/>
+    <rect x="741" y="470" width="20" height="20" rx="2" stroke="#ff84ce" fill="#ff84ce"/>
+    <rect x="741" y="564" width="20" height="20" rx="2" stroke="#fff2ad" fill="#fff2ad"/>
+    <path d="M1198 470l10 10-10 10-10-10z" stroke="#78e6e2"/>
+    <path d="M1198 564l10 10-10 10-10-10z" stroke="#ffc477"/>
+  </g>
+  <text class="body" x="52" y="517">Shared through</text>
+  <text class="number" x="52" y="545">event 76,048</text>
+  <text class="mono cyan" x="424" y="517">Original · x9 = 4</text>
+  <text class="mono amber" x="424" y="611">Fork · x9 ← 0</text>
+  <text class="number" text-anchor="middle" x="751" y="517">Store 79,218</text>
+  <text class="number" text-anchor="middle" x="751" y="611">Store 79,219</text>
+  <text class="mono cyan" text-anchor="end" x="1209" y="517">Frame 1 · 99,068</text>
+  <text class="mono amber" text-anchor="end" x="1209" y="611">Frame 1 · 99,069</text>
+</svg>

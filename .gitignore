@@ -1,0 +1,10 @@
+/target/
+/node_modules/
+/dist/
+/web/dist/
+/web/public/engine.wasm
+/test-results/
+/playwright-report/
+.DS_Store
+*.log
+.env*

@@ -1,0 +1,40 @@
+{
+  "name": "afterimage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "./scripts/wasm.sh",
+    "dev": "npm run wasm && vite web",
+    "check": "tsc -p web --noEmit && tsc -p tsconfig.json --noEmit",
+    "build": "npm run wasm && npm run check && vite build web --base ./",
+    "preview": "vite preview web",
+    "test": "playwright test",
+    "pretest": "cargo build --release --locked -p afterimage",
+    "format": "prettier --write web/src web/index.html tests scripts/*.mjs playwright.config.ts web/vite.config.ts",
+    "style": "prettier --check web/src web/index.html tests scripts/*.mjs playwright.config.ts web/vite.config.ts",
+    "verify": "./scripts/verify.sh",
+    "capture": "node scripts/capture.mjs",
+    "bench:browser": "node scripts/browser-bench.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

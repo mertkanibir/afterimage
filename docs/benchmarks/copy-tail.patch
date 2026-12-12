@@ -1,0 +1,89 @@
+--- a/crates/engine/src/history.rs
++++ b/crates/engine/src/history.rs
+@@ -75,28 +75,10 @@
+     pages: Vec<Rc<Page>>,
+ }
+-
++
+-// A fork in the middle of a block stores only its new suffix. Carrying a
+-// reference to the previous block fragment also lets a parent keep recording
+-// after its partial tail has been shared. The chain is local to one block.
+-struct Block {
+-    previous: Option<Rc<Block>>,
+-    start: usize,
+-    entries: Vec<Event>,
+-}
+-
+-impl Block {
+-    fn get(&self, slot: usize) -> Option<&Event> {
+-        let mut node = self;
+-        while slot < node.start {
+-            node = node.previous.as_deref()?;
+-        }
+-        node.entries.get(slot - node.start)
+-    }
+-}
+-
+ #[derive(Default)]
+ struct Branch {
+-    blocks: Vec<Rc<Block>>,
++    // Only the short final block can be copied when forking; full blocks are immutable.
++    blocks: Vec<Rc<Vec<Event>>>,
+     checkpoints: Vec<Rc<Checkpoint>>,
+     len: usize,
+     parked: usize,
+@@ -110,7 +92,11 @@
+         self.blocks[(id - 1) / BLOCK].get((id - 1) % BLOCK)
+     }
+     fn prefix(&self, len: usize) -> Branch {
+-        let blocks = self.blocks[..len.div_ceil(BLOCK)].to_vec();
++        let mut blocks = self.blocks[..len.div_ceil(BLOCK)].to_vec();
++        if !len.is_multiple_of(BLOCK) {
++            let tail = blocks.last_mut().expect("nonempty prefix");
++            *tail = Rc::new(tail[..len % BLOCK].to_vec());
++        }
+         let cut = self.checkpoints.partition_point(|c| c.pos <= len);
+         Branch {
+             blocks,
+@@ -121,21 +107,9 @@
+     }
+     fn push(&mut self, ev: Event) {
+         if self.len.is_multiple_of(BLOCK) {
+-            self.blocks.push(Rc::new(Block {
+-                previous: None,
+-                start: 0,
+-                entries: Vec::with_capacity(BLOCK),
+-            }));
+-        }
+-        let tail = self.blocks.last_mut().unwrap();
+-        if Rc::strong_count(tail) > 1 {
+-            *tail = Rc::new(Block {
+-                previous: Some(tail.clone()),
+-                start: self.len % BLOCK,
+-                entries: Vec::new(),
+-            });
+-        }
+-        Rc::get_mut(tail).expect("private suffix").entries.push(ev);
++            self.blocks.push(Rc::new(Vec::with_capacity(BLOCK)));
++        }
++        Rc::make_mut(self.blocks.last_mut().unwrap()).push(ev);
+         self.len += 1;
+     }
+     fn nearest(&self, target: usize) -> Rc<Checkpoint> {
+@@ -564,14 +538,9 @@
+             event_storage += branch.blocks.capacity() * pointer;
+             checkpoints += branch.checkpoints.capacity() * pointer;
+             for block in &branch.blocks {
+-                let mut cursor = Some(block);
+-                while let Some(part) = cursor {
+-                    if !seen.insert(Rc::as_ptr(part)) {
+-                        break;
+-                    }
++                if seen.insert(Rc::as_ptr(block)) {
+                     event_storage +=
+-                        header + size_of::<Block>() + part.entries.capacity() * size_of::<Event>();
+-                    cursor = part.previous.as_ref();
++                        header + size_of::<Vec<Event>>() + block.capacity() * size_of::<Event>();
+                 }
+             }
+         }
