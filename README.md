@@ -20,9 +20,20 @@ Afterimage is a reversible RISC-V debugger. Select a pixel or audio sample, step
 
 The browser and command line use the same Rust interpreter. In the browser, it runs as WebAssembly in a Web Worker. No backend, account, or API keys are required.
 
+## 15-second demo
+
+Follow a magenta pixel back to its palette lookup. Change one register and see which 247 pixels differ.
+
+https://github.com/user-attachments/assets/d1ea6411-a00d-4950-bd05-4746edf7692f
+
+<details>
+<summary>Animated preview and original walkthrough</summary>
+
 <p align="center">
   <a href="media/demo.mp4"><img src="media/preview.gif" alt="Tracing a magenta pixel through a palette lookup, changing x9, and comparing the two reflections in Eclipse" width="960" /></a>
 </p>
+
+</details>
 
 <details>
 <summary>View the full-resolution workbench, instruction trace, and mobile layout</summary>
